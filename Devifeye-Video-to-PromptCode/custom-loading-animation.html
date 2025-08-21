@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Bar Animation</title>
+    <style>
+        body {
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #666666; /* Gray text color */
+        }
+
+        /* Loading text above the bar */
+        .loading-text {
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            color: #666666;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Container for the loading bar */
+        .loading-container {
+            width: 500px;
+            height: 20px;
+            position: relative;
+            border: 1px solid #FFFFFF; /* White border */
+            background-color: transparent;
+            box-sizing: border-box;
+        }
+
+        /* The animated progress bar */
+        .loading-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 25%; /* Start at a width matching the image */
+            background-color: #FFFFFF; /* White fill */
+            animation: progress 8s linear infinite; /* 8 second animation cycle */
+        }
+
+        /* Animation for the progress bar */
+        @keyframes progress {
+            0% {
+                width: 0%;
+            }
+            /* Pause at 25% to match the loading image */
+            10% {
+                width: 25%;
+            }
+            40% {
+                width: 25%; /* Stay at 25% for a while */
+            }
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading text -->
+    <div class="loading-text">LOADING...</div>
+    
+    <!-- Loading bar container -->
+    <div class="loading-container">
+        <!-- The animated progress bar -->
+        <div class="loading-progress"></div>
+    </div>
+</body>
+</html>
